@@ -1,4 +1,8 @@
-# AGIKIT — Antigravity-Native Modular Plugin Kit
+<div align="center">
+  <img src="assets/logo.png" alt="AGIKIT Logo" width="180" />
+  <h1>AGIKIT</h1>
+  <p><strong>Antigravity-Native Modular Plugin Kit</strong> — 5 Plugin Independen &bull; 29 Skill Terkurasi</p>
+</div>
 
 Kit 5 plugin modular (29 skill kurasi) yang dirancang **khusus untuk Google Antigravity** tanpa bertabrakan dengan 5 plugin resmi Antigravity Marketplace (`egm`, `superpowers`, `modern-web-guidance-plugin`, `chrome-devtools-plugin`, `scientific-literature`), disertai panduan *Copy-Paste Prompt Install* untuk **Antigravity** maupun **harness lain**.
 
