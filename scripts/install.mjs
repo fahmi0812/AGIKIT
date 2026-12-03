@@ -149,6 +149,39 @@ function copyDirRecursive(src, dest) {
   }
 }
 
+const SLEEP_ARRAY = new Int32Array(new SharedArrayBuffer(4));
+function sleepSync(ms) {
+  Atomics.wait(SLEEP_ARRAY, 0, 0, ms);
+}
+
+function rmSafe(targetPath) {
+  fs.rmSync(targetPath, { recursive: true, force: true, maxRetries: 15, retryDelay: 150 });
+}
+
+function moveDirSafe(src, dest) {
+  const transientCodes = new Set(["EPERM", "EBUSY", "EACCES", "ENOTEMPTY"]);
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    try {
+      fs.renameSync(src, dest);
+      return;
+    } catch (err) {
+      if (!transientCodes.has(err?.code) || attempt === 9) {
+        if (transientCodes.has(err?.code)) {
+          copyDirRecursive(src, dest);
+          try {
+            rmSafe(src);
+          } catch {
+            // best effort cleanup of locked staging dir
+          }
+          return;
+        }
+        throw err;
+      }
+      sleepSync(150);
+    }
+  }
+}
+
 export function runInstaller(opts, { cwd = process.cwd(), logger = console } = {}) {
   const targetRoot = resolveTargetRoot(opts, cwd);
 
@@ -179,7 +212,7 @@ export function runInstaller(opts, { cwd = process.cwd(), logger = console } = {
 
     for (const pack of toRemove) {
       const dest = assertInsideRoot(targetRoot, path.join(targetRoot, pack));
-      fs.rmSync(dest, { recursive: true, force: true });
+      rmSafe(dest);
     }
     logger.log(`Uninstalled ${toRemove.length} pack(s) from ${targetRoot}: ${toRemove.join(", ") || "(none)"}`);
     return { action: "uninstall", dryRun: false, targetRoot, packs: toRemove };
@@ -206,53 +239,61 @@ export function runInstaller(opts, { cwd = process.cwd(), logger = console } = {
   }
 
   fs.mkdirSync(targetRoot, { recursive: true });
-  const pid = process.pid;
-  const stagingDir = path.join(targetRoot, `.agikit-staging-${pid}`);
-  const backupDir = path.join(targetRoot, `.agikit-backup-${pid}`);
+  const parentDir = path.dirname(targetRoot);
+  const scratchParent = parentDir !== targetRoot ? parentDir : targetRoot;
+  fs.mkdirSync(scratchParent, { recursive: true });
 
-  fs.rmSync(stagingDir, { recursive: true, force: true });
-  fs.rmSync(backupDir, { recursive: true, force: true });
+  const pid = process.pid;
+  const stagingDir = path.join(scratchParent, `.agikit-staging-${pid}`);
+  const backupDir = path.join(scratchParent, `.agikit-backup-${pid}`);
+
+  rmSafe(stagingDir);
+  rmSafe(backupDir);
   fs.mkdirSync(stagingDir, { recursive: true });
   fs.mkdirSync(backupDir, { recursive: true });
 
   const backedUp = [];
   const installed = [];
   try {
-    // 1. Copy sources into same-filesystem staging dir
+    // 1. Copy sources into same-filesystem staging dir (outside live-watched plugins/ folder)
     for (const pack of opts.packs) {
       copyDirRecursive(path.join(SOURCE_PLUGINS_DIR, pack), path.join(stagingDir, pack));
     }
 
-    // 2. Atomic same-filesystem swap with backup
+    // 2. Atomic same-filesystem swap with backup & Windows lock retries
     for (const pack of opts.packs) {
       const dest = assertInsideRoot(targetRoot, path.join(targetRoot, pack));
       const staged = path.join(stagingDir, pack);
       const bak = path.join(backupDir, pack);
       if (fs.existsSync(dest)) {
-        fs.renameSync(dest, bak);
+        moveDirSafe(dest, bak);
         backedUp.push(pack);
       }
-      fs.renameSync(staged, dest);
+      moveDirSafe(staged, dest);
       installed.push(pack);
     }
   } catch (err) {
-    // Rollback any moved destinations from backupDir
+    // Rollback any moved destinations from backupDir without masking original error
     for (const pack of installed) {
       const dest = path.join(targetRoot, pack);
-      if (fs.existsSync(dest)) fs.rmSync(dest, { recursive: true, force: true });
+      try {
+        if (fs.existsSync(dest)) rmSafe(dest);
+      } catch { /* preserve original error */ }
     }
     for (const pack of backedUp) {
       const bak = path.join(backupDir, pack);
       const dest = path.join(targetRoot, pack);
-      if (fs.existsSync(bak)) fs.renameSync(bak, dest);
+      try {
+        if (fs.existsSync(bak)) moveDirSafe(bak, dest);
+      } catch { /* preserve original error */ }
     }
-    fs.rmSync(stagingDir, { recursive: true, force: true });
-    fs.rmSync(backupDir, { recursive: true, force: true });
+    try { rmSafe(stagingDir); } catch { /* ignore */ }
+    try { rmSafe(backupDir); } catch { /* ignore */ }
     throw err;
   }
 
-  fs.rmSync(stagingDir, { recursive: true, force: true });
-  fs.rmSync(backupDir, { recursive: true, force: true });
+  try { rmSafe(stagingDir); } catch { /* ignore */ }
+  try { rmSafe(backupDir); } catch { /* ignore */ }
 
   logger.log(`Installed ${installed.length} AGIKIT plugin(s) to ${targetRoot}: ${installed.join(", ")}`);
   logger.log("Official Antigravity Marketplace check (config.json untouched):");
