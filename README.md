@@ -13,9 +13,10 @@ Kit 5 plugin modular (29 skill kurasi) yang dirancang **khusus untuk Google Anti
 Salin dan tempel prompt berikut ke agen **Google Antigravity** Anda:
 
 ```text
-Clone atau buka repositori AGIKIT, lalu pasang 5 plugin Antigravity menggunakan Node.js 22+:
+Clone atau buka repositori AGIKIT (https://github.com/fahmi0812/AGIKIT.git), lalu pasang 5 plugin Antigravity menggunakan Node.js 22+:
 
-1. Jalankan installer:
+1. Jika folder `AGIKIT` belum ada di lokal, clone repositorinya dulu lalu jalankan installer:
+   git clone https://github.com/fahmi0812/AGIKIT.git && cd AGIKIT
    node scripts/install.mjs --scope global --packs all
    (Gunakan `--scope workspace` jika hanya ingin memasang ke workspace aktif di `.agents/plugins/`).
 2. Pastikan 5 plugin resmi Antigravity Marketplace berikut aktif di Plugins Manager agar melengkapi AGIKIT:
@@ -35,24 +36,27 @@ Clone atau buka repositori AGIKIT, lalu pasang 5 plugin Antigravity menggunakan 
 Salin dan tempel prompt berikut ke agen **Claude Code, OpenCode, Cursor, atau Codex** Anda:
 
 ```text
-Pasang skill pilihan dari repositori AGIKIT ke direktori standar harness saya, lalu arahkan komponen inti yang di Antigravity berasal dari Marketplace ke repo upstream resminya:
+Clone repositori AGIKIT (https://github.com/fahmi0812/AGIKIT.git), pasang skill pilihan ke direktori standar harness saya, lalu arahkan komponen inti yang di Antigravity berasal dari Marketplace ke repo upstream resminya:
 
-1. Salin folder `skills/<nama-skill>/` dari paket yang saya pilih di `AGIKIT/plugins/<plugin>/skills/` ke direktori skill harness target:
+1. Jika folder `AGIKIT` belum ada di lokal, clone dulu:
+   git clone https://github.com/fahmi0812/AGIKIT.git
+
+2. Salin folder `skills/<nama-skill>/` dari paket yang saya pilih di `AGIKIT/plugins/<plugin>/skills/` ke direktori skill harness target:
    - Claude Code: `~/.claude/skills/`
    - OpenCode: `~/.opencode/skills/`
    - Cursor: `.cursor/skills/`
    - Codex: `~/.codex/skills/`
-   Catatan: untuk `agikit-3d-blender` (`blender-director` / `blender-modeler`), salin juga folder `plugins/agikit-3d-blender/skills/references/` ke `references/` sejajar di direktori tujuan agar tautan `../references/*.md` tetap valid.
+   Catatan: untuk `agikit-3d-blender` (`blender-director` / `blender-modeler`), salin juga folder `AGIKIT/plugins/agikit-3d-blender/skills/references/` ke `references/` sejajar di direktori tujuan agar tautan `../references/*.md` tetap valid.
 
-2. Pasang atau adaptasikan pengganti plugin Antigravity Marketplace dari repositori upstream resmi berikut:
+3. Pasang atau adaptasikan pengganti plugin Antigravity Marketplace dari repositori upstream resmi berikut:
    - Superpowers (planning/TDD/debugging): https://github.com/obra/superpowers
    - EGM (design/document review loop): https://github.com/google/elephant-goldfish-model
    - Modern Web Guidance: https://github.com/GoogleChrome/modern-web-guidance
    - Chrome DevTools MCP: https://github.com/ChromeDevTools/chrome-devtools-mcp
 
-3. Catatan adaptasi manual untuk non-Antigravity:
-   - Sub-agen `plugins/agikit-loopdesign/agents/agikit-design-critic.md` memakai format frontmatter Antigravity; sesuaikan frontmatter-nya jika harness tujuan memakai format sub-agen berbeda.
-   - Plugin akademik `scientific-literature` berasal dari Antigravity Marketplace dan tidak memiliki paket skill lintas-harness mandiri; gunakan skrip lokal `plugins/agikit-kuliah/skills/naskah-id/scripts/openalex.py` (OpenAlex/Crossref) atau hubungkan MCP riset secara manual.
+4. Catatan adaptasi manual untuk non-Antigravity:
+   - Sub-agen `AGIKIT/plugins/agikit-loopdesign/agents/agikit-design-critic.md` memakai format frontmatter Antigravity; sesuaikan frontmatter-nya jika harness tujuan memakai format sub-agen berbeda.
+   - Plugin akademik `scientific-literature` berasal dari Antigravity Marketplace dan tidak memiliki paket skill lintas-harness mandiri; gunakan skrip lokal `AGIKIT/plugins/agikit-kuliah/skills/naskah-id/scripts/openalex.py` (OpenAlex/Crossref) atau hubungkan MCP riset secara manual.
 ```
 
 ---
