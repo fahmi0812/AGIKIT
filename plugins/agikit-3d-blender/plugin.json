@@ -1,0 +1,14 @@
+{
+  "name": "agikit-3d-blender",
+  "displayName": "AGIKIT 3D & Blender",
+  "version": "0.1.0",
+  "description": "Interactive Three.js scenes, 3D teardown simulators, scroll-driven 3D worlds, and Blender modeling/direction skills.",
+  "author": {
+    "name": "fahmi0812"
+  },
+  "suggestedPrompts": [
+    "Design an explorable Three.js 3D product scene with 3dviz-pro-max",
+    "Build an interactive 3D mechanical teardown simulator",
+    "Plan camera blocking and asset modeling workflow for a Blender scene"
+  ]
+}

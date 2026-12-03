@@ -1,0 +1,14 @@
+{
+  "name": "agikit-kuliah",
+  "displayName": "AGIKIT Kuliah & Akademik ID",
+  "version": "0.1.0",
+  "description": "Indonesian academic writing (EYD V and KBBI), thesis advising, lab reports, and course slides complementing Scientific Literature.",
+  "author": {
+    "name": "fahmi0812"
+  },
+  "suggestedPrompts": [
+    "Sunting bab skripsi ini agar baku sesuai EYD V dan KBBI dengan naskah-id",
+    "Susun kerangka proposal penelitian atau bimbingan bab metode dengan thesis-advisor",
+    "Buat laporan praktikum terstruktur dan deck presentasi kuliah"
+  ]
+}

@@ -1,0 +1,21 @@
+# Runtime & scratch artifacts
+.tmp/
+.agikit/
+.agikit-staging-*/
+.agikit-backup-*/
+node_modules/
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Local catalog & planning notes (non-distribution)
+Source/
+Daftar-Plugin-dan-Skill-Perkategori.md
+planagikit.md

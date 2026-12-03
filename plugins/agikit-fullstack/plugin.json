@@ -1,0 +1,14 @@
+{
+  "name": "agikit-fullstack",
+  "displayName": "AGIKIT Full-Stack",
+  "version": "0.1.0",
+  "description": "Architecture diagrams, OWASP/pre-commit security checks, Gemini API skill, and Stitch UI workflow designed to complement Superpowers.",
+  "author": {
+    "name": "fahmi0812"
+  },
+  "suggestedPrompts": [
+    "Generate a system architecture diagram from this codebase with stack-diagram",
+    "Run a pre-commit security and OWASP review on my latest changes",
+    "Integrate the Gemini API using @google/genai or google-genai SDK"
+  ]
+}

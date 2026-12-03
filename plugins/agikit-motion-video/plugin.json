@@ -1,0 +1,14 @@
+{
+  "name": "agikit-motion-video",
+  "displayName": "AGIKIT Motion & Video",
+  "version": "0.1.0",
+  "description": "GSAP animations, scroll choreography, Remotion programmatic video, and motion graphics skills.",
+  "author": {
+    "name": "fahmi0812"
+  },
+  "suggestedPrompts": [
+    "Build a React component with GSAP ScrollTrigger and clean animation cleanup",
+    "Create a Remotion video composition with best-practice timing and assets",
+    "Upgrade a generic promo video sequence using motionmaxxing and video-shotcraft"
+  ]
+}

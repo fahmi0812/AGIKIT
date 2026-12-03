@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "agikit-blender": {
+      "command": "uvx",
+      "args": ["blender-mcp"],
+      "disabled": true
+    },
+    "agikit-gflow": {
+      "command": "gflow-cli",
+      "args": ["mcp"],
+      "env": {
+        "GOOGLE_API_KEY": "${GOOGLE_API_KEY}"
+      },
+      "disabled": true
+    }
+  }
+}
