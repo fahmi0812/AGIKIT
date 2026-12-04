@@ -1,6 +1,6 @@
 # NOTICE — Atribusi Lisensi & Sumber Hulu AGIKIT
 
-`AGIKIT` mengemas 29 skill ke dalam 5 plugin modular untuk Google Antigravity: **25 skill hasil porting** dari repositori lokal `Lumitome` dan **4 skill native baru** berlisensi `MIT`.
+`AGIKIT` mengemas 34 skill ke dalam 6 plugin modular untuk Google Antigravity: **30 skill hasil porting** dari repositori lokal `Lumitome` dan **4 skill native baru** berlisensi `MIT`.
 
 ## Skill Native Baru (MIT)
 
@@ -12,7 +12,7 @@
 | `agikit-fullstack` | `skills/gemini-api` | MIT | Panduan resmi `@google/genai` & `google-genai` |
 | `agikit-fullstack` | `skills/security-precheck` | MIT | Checklist audit secret, perintah destruktif, & kerentanan kode AI |
 
-## Skill Hasil Porting (25 Skill)
+## Skill Hasil Porting (30 Skill)
 
 Seluruh pin commit dan lisensi di bawah diverifikasi dari `Lumitome/NOTICE.md` serta metadata `SKILL.md` sumber sebelum sanitasi:
 
@@ -43,8 +43,15 @@ Seluruh pin commit dan lisensi di bawah diverifikasi dari `Lumitome/NOTICE.md` s
 | `agikit-3d-blender` | `teardown` | `elvarofficial/teardown` | `a91262ac1109051e014662d42ecb0b7bc1f113b1` | MIT |
 | `agikit-3d-blender` | `blender-director` | `arjun988/blender-skills` | `904f095d8f36a6e72adaebb08d07f884a074743d` | MIT |
 | `agikit-3d-blender` | `blender-modeler` | `arjun988/blender-skills` | `904f095d8f36a6e72adaebb08d07f884a074743d` | MIT |
+| `agikit-codebase` | `improve-codebase-architecture` (+ `codebase-design` refs) | `mattpocock/skills` | `4ae2317ddb22b046e26455e4f9c9b3aaaf62212d` | MIT |
+| `agikit-codebase` | `simplify-codebase` | `tt-a1i/archify` | `7e45f36c66de1254d5ad6ba1d878f6499ea269fd` | MIT |
+| `agikit-codebase` | `blast-radius` | `cursor/plugins` (`pstack` oleh `@poteto`) | `236e5481d05cbadc315b374a5de54971858c27bb` | MIT |
+| `agikit-codebase` | `correct` | `cursor/plugins` (`pstack` oleh `@poteto`) | `236e5481d05cbadc315b374a5de54971858c27bb` | MIT |
+| `agikit-codebase` | `interrogate` | `cursor/plugins` (`pstack` oleh `@poteto`) | `236e5481d05cbadc315b374a5de54971858c27bb` | MIT |
 
 ## Pustaka & Referensi Pendukung
+
+- **Aturan Ringkas *Simplicity First* & *Surgical Changes*** (`plugins/agikit-fullstack/rules/AGENTS.md`): Diadaptasi dari `multica-ai/andrej-karpathy-skills` (`2c606141936f1eeef17fa3043a72095b4765b9c2`, MIT).
 
 - **Palet Warna & Panduan Rasa (`colour.md`, `palettes.json`)**: Diporting ke `plugins/agikit-loopdesign/skills/loopdesign/references/` dari `fahmi0812/Lumitome` (`design-taste-frontend`).
 - **Kredit Tambahan (`loopdesign`)**: `heydamir/unslop` (Damir Sokolovsky, CC BY 4.0) untuk skala token awal (`unslop-tokens.md`) dan utilitas snapshot statis (`design-snapshot.mjs`).

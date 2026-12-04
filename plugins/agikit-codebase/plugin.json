@@ -1,0 +1,14 @@
+{
+  "name": "agikit-codebase",
+  "displayName": "AGIKIT Codebase Health",
+  "version": "0.1.0",
+  "description": "Deep-module architecture audits, evidence-backed codebase simplification, proof-by-execution blast-radius analysis, structural error-proofing, and adversarial verification.",
+  "author": {
+    "name": "fahmi0812"
+  },
+  "suggestedPrompts": [
+    "Scan this codebase for shallow modules and produce an HTML deepening report",
+    "Audit this repo for dead code, duplicate state, and over-engineering with simplify-codebase",
+    "Check the blast radius of my latest diff and prove safety by running real code"
+  ]
+}

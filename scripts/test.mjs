@@ -361,6 +361,7 @@ async function runInstallerSuite() {
       "agikit-motion-video",
       "agikit-3d-blender",
       "agikit-kuliah",
+      "agikit-codebase",
     ]) {
       assert.ok(fs.existsSync(path.join(targetAll, p, "plugin.json")), `Missing ${p}`);
     }
@@ -402,7 +403,13 @@ async function runInstallerSuite() {
 
     proc = runCli(["--target-dir", targetAll, "--uninstall"]);
     assert.equal(proc.status, 0, proc.stderr);
-    for (const p of ["agikit-loopdesign", "agikit-fullstack", "agikit-motion-video", "agikit-3d-blender"]) {
+    for (const p of [
+      "agikit-loopdesign",
+      "agikit-fullstack",
+      "agikit-motion-video",
+      "agikit-3d-blender",
+      "agikit-codebase",
+    ]) {
       assert.equal(fs.existsSync(path.join(targetAll, p)), false);
     }
     assert.ok(fs.existsSync(path.join(targetAll, "superpowers", "plugin.json")));
