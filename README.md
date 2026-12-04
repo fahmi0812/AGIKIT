@@ -1,10 +1,10 @@
 <div align="center">
   <img src="assets/logo.png" alt="AGIKIT Logo" width="180" />
   <h1>AGIKIT</h1>
-  <p><strong>Antigravity-Native Modular Plugin Kit</strong> — 6 Plugin Independen &bull; 34 Skill Terkurasi</p>
+  <p><strong>Antigravity-Native Modular Plugin Kit</strong> — 6 Plugin Independen &bull; 35 Skill Terkurasi</p>
 </div>
 
-Kit 6 plugin modular (34 skill kurasi) yang dirancang **khusus untuk Google Antigravity** tanpa bertabrakan dengan 5 plugin resmi Antigravity Marketplace (`egm`, `superpowers`, `modern-web-guidance-plugin`, `chrome-devtools-plugin`, `scientific-literature`), disertai panduan *Copy-Paste Prompt Install* untuk **Antigravity** maupun **harness lain**.
+Kit 6 plugin modular (35 skill kurasi) yang dirancang **khusus untuk Google Antigravity** tanpa bertabrakan dengan 5 plugin resmi Antigravity Marketplace (`egm`, `superpowers`, `modern-web-guidance-plugin`, `chrome-devtools-plugin`, `scientific-literature`), disertai panduan *Copy-Paste Prompt Install* untuk **Antigravity** maupun **harness lain**.
 
 ---
 
@@ -26,7 +26,7 @@ Clone atau buka repositori AGIKIT (https://github.com/fahmi0812/AGIKIT.git), lal
    - `chrome-devtools-plugin` (`antigravity-plugins-official/plugin/chrome-devtools-plugin`)
    - `scientific-literature` (`antigravity-plugins-official/plugin/scientific-literature`)
 3. Jangan menyunting `~/.gemini/config/config.json` secara manual.
-4. Verifikasi daftar plugin aktif dan konfirmasikan bahwa 6 plugin `agikit-*` serta 34 skill-nya sudah terdeteksi.
+4. Verifikasi daftar plugin aktif dan konfirmasikan bahwa 6 plugin `agikit-*` serta 35 skill-nya sudah terdeteksi.
 ```
 
 ---
@@ -61,14 +61,14 @@ Clone repositori AGIKIT (https://github.com/fahmi0812/AGIKIT.git), pasang skill 
 
 ---
 
-## Daftar 6 Plugin Independen (34 Skill)
+## Daftar 6 Plugin Independen (35 Skill)
 
 Setiap plugin berdiri sendiri tanpa ketergantungan lintas-plugin dan memuat maksimal 7 skill agar konteks awal agen tetap ramping:
 
 | Plugin | Deskripsi | Isi Skill & Komponen |
 |---|---|---|
 | `agikit-loopdesign` | Siklus review UI & Three.js berbasis render, gate deterministik, kritik red-team, dan anti-AI-slop | `loopdesign`, `loopdesign-3d`, `design-md`, `design-assets`, `impeccable`, `emil-design-eng`, `figcraft-snapshot` + sub-agen `agikit-design-critic` + skrip CDP/Gate Node.js 22+ |
-| `agikit-fullstack` | Diagram arsitektur, OWASP/pre-commit check, Gemini API, dan alur Stitch UI | `archify`, `stack-diagram`, `owasp-security`, `stitch-ui`, `gemini-api`, `security-precheck` + `rules/AGENTS.md` |
+| `agikit-fullstack` | Diagram arsitektur, OWASP/pre-commit check, Gemini API, Stitch UI, & 12-file docs pack | `archify`, `stack-diagram`, `owasp-security`, `stitch-ui`, `gemini-api`, `security-precheck`, `docs-pack` + `rules/AGENTS.md` |
 | `agikit-motion-video` | Animasi GSAP React/timeline, scrollytelling, Remotion video, & motion graphics | `gsap-react`, `gsap-timeline`, `scroll-craft`, `remotion-best-practices`, `motionmaxxing`, `video-shotcraft` |
 | `agikit-3d-blender` | Visualisasi Three.js, 3D teardown simulator, scroll-world, & alur produksi Blender | `3dviz-pro-max`, `scroll-world`, `teardown`, `blender-director`, `blender-modeler` + `skills/references/` + `mcp_config.example.json` |
 | `agikit-kuliah` | Penulisan ilmiah Indonesia (EYD V/KBBI), bimbingan tesis, laporan, & slide kuliah | `naskah-id`, `humanizer-indonesia`, `thesis-advisor`, `laporan-generator`, `course-slides` + `rules/AGENTS.md` |

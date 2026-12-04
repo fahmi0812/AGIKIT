@@ -1,6 +1,6 @@
 # NOTICE — Atribusi Lisensi & Sumber Hulu AGIKIT
 
-`AGIKIT` mengemas 34 skill ke dalam 6 plugin modular untuk Google Antigravity: **30 skill hasil porting** dari repositori lokal `Lumitome` dan **4 skill native baru** berlisensi `MIT`.
+`AGIKIT` mengemas 35 skill ke dalam 6 plugin modular untuk Google Antigravity: **31 skill hasil porting** dari repositori lokal `Lumitome` dan **4 skill native baru** berlisensi `MIT`.
 
 ## Skill Native Baru (MIT)
 
@@ -12,7 +12,7 @@
 | `agikit-fullstack` | `skills/gemini-api` | MIT | Panduan resmi `@google/genai` & `google-genai` |
 | `agikit-fullstack` | `skills/security-precheck` | MIT | Checklist audit secret, perintah destruktif, & kerentanan kode AI |
 
-## Skill Hasil Porting (30 Skill)
+## Skill Hasil Porting (31 Skill)
 
 Seluruh pin commit dan lisensi di bawah diverifikasi dari `Lumitome/NOTICE.md` serta metadata `SKILL.md` sumber sebelum sanitasi:
 
@@ -27,6 +27,7 @@ Seluruh pin commit dan lisensi di bawah diverifikasi dari `Lumitome/NOTICE.md` s
 | `agikit-fullstack` | `stack-diagram` | `caru-ini/stack-diagram` | `9175bde8449cc8f5390d6eb72ecc2e1f5bfe21f3` | MIT (font bundel SIL OFL 1.1) |
 | `agikit-fullstack` | `owasp-security` | `agamm/claude-code-owasp` | `1ae29cb22518560e3625d77f2ae64f61647d9201` | MIT |
 | `agikit-fullstack` | `stitch-ui` | `fahmi0812/Lumitome` | `c544afabb5eb88a0e9b5e050353a06bbb0ccc769` | MIT |
+| `agikit-fullstack` | `docs-pack` | `fahmi0812/Lumitome` (diadaptasi dari "The Claude Code Docs Pack", Sam Butler `@SAMBUTLERAI`) | `c544afabb5eb88a0e9b5e050353a06bbb0ccc769` | MIT |
 | `agikit-kuliah` | `naskah-id` | `nothinx/naskah-id` | `e18d574c6b93f407c5339abe03d52d2cfac75992` | MIT |
 | `agikit-kuliah` | `humanizer-indonesia` | `adhiprib/humanizer-indonesia` | `62fe1aed5932c26cfcfc7ed096415e59aae5b0db` | MIT |
 | `agikit-kuliah` | `thesis-advisor` | `genspark-ai/genoffice` | `d751696166e1d93ab4b9e7319d3b0233a70bf984` | Apache-2.0 |
