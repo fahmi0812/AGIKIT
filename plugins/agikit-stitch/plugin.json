@@ -1,0 +1,14 @@
+{
+  "name": "agikit-stitch",
+  "displayName": "AGIKIT Google Stitch",
+  "version": "0.1.0",
+  "description": "Official Google Labs Stitch MCP skills for generating UI designs, managing design systems, extracting DESIGN.md, migrating code to Stitch, and converting screens to React components.",
+  "author": {
+    "name": "fahmi0812"
+  },
+  "suggestedPrompts": [
+    "Extract a DESIGN.md specification from this frontend codebase or live URL",
+    "Generate a new UI screen and design system in Google Stitch via Stitch MCP",
+    "Convert my Google Stitch design screen into modular React + Vite components"
+  ]
+}

@@ -19,6 +19,8 @@ const PACK_MAP = new Map([
   ["agikit-kuliah", "agikit-kuliah"],
   ["codebase", "agikit-codebase"],
   ["agikit-codebase", "agikit-codebase"],
+  ["stitch", "agikit-stitch"],
+  ["agikit-stitch", "agikit-stitch"],
 ]);
 
 const ALL_PACKS = [
@@ -28,6 +30,7 @@ const ALL_PACKS = [
   "agikit-3d-blender",
   "agikit-kuliah",
   "agikit-codebase",
+  "agikit-stitch",
 ];
 
 const MARKETPLACE_PLUGINS = [

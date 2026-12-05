@@ -362,6 +362,7 @@ async function runInstallerSuite() {
       "agikit-3d-blender",
       "agikit-kuliah",
       "agikit-codebase",
+      "agikit-stitch",
     ]) {
       assert.ok(fs.existsSync(path.join(targetAll, p, "plugin.json")), `Missing ${p}`);
     }
@@ -409,6 +410,7 @@ async function runInstallerSuite() {
       "agikit-motion-video",
       "agikit-3d-blender",
       "agikit-codebase",
+      "agikit-stitch",
     ]) {
       assert.equal(fs.existsSync(path.join(targetAll, p)), false);
     }

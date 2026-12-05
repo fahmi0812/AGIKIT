@@ -87,7 +87,7 @@ This skill owns the 12-file set, the interview, and the living-docs rules. For t
 
 | File / topic | Delegate to |
 |---|---|
-| `DESIGN_SYSTEM.md` tokens, components | [stitch-ui](../stitch-ui/SKILL.md) (from reference screenshot) or `agikit-loopdesign:design-md` |
+| `DESIGN_SYSTEM.md` tokens, components | `agikit-stitch` (`extract-design-md`, `generate-design`) or `agikit-loopdesign:design-md` |
 | `SECURITY.md` rules, key handling | [owasp-security](../owasp-security/SKILL.md) & [security-precheck](../security-precheck/SKILL.md) |
 | `TESTING.md` test design, bug-fix loop | Marketplace `superpowers` (`test-driven-development`, `verification-before-completion`) |
 | `ARCHITECTURE.md` & `DATA_MODEL.md` diagrams | [archify](../archify/SKILL.md) or [stack-diagram](../stack-diagram/SKILL.md) |
@@ -96,8 +96,8 @@ This skill owns the 12-file set, the interview, and the living-docs rules. For t
 
 ## Cross-reference
 
-- `docs-pack`'s `PRD.md` and `DESIGN_SYSTEM.md` are the inputs to [stitch-ui](../stitch-ui/SKILL.md).
-- `stitch-ui`'s `design.md` output feeds back into this skill's `DESIGN_SYSTEM.md`.
+- `docs-pack`'s `PRD.md` and `DESIGN_SYSTEM.md` are the inputs to `agikit-stitch` (`generate-design`, `manage-design-system`).
+- `agikit-stitch` (`extract-design-md`) and `agikit-loopdesign:design-md` feed back into this skill's `DESIGN_SYSTEM.md`.
 
 ## Guardrails
 

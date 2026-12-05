@@ -2,7 +2,7 @@
   "name": "agikit-fullstack",
   "displayName": "AGIKIT Full-Stack",
   "version": "0.1.0",
-  "description": "Architecture diagrams, OWASP/pre-commit security checks, Gemini API skill, and Stitch UI workflow designed to complement Superpowers.",
+  "description": "Architecture diagrams, OWASP/pre-commit security checks, Gemini API skill, and 12-file living docs pack designed to complement Superpowers.",
   "author": {
     "name": "fahmi0812"
   },
