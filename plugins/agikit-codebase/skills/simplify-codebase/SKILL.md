@@ -22,6 +22,18 @@ Then choose the coverage scope:
 
 Deleting a reachable capability, supported interface, stored representation, or compatibility path is a product decision. Describe the consequence and obtain direction unless the user has already chosen it.
 
+## Fast-Path (Focused `<= 3` Files / Local Dead Code)
+
+When the target is a local dead helper, duplicate block, or unused branch within `<= 3` files (no public/persisted contract removal):
+1. Verify reachability across the repo (`rg` / AST / callers) and preserve auth, validation, and cleanup guards.
+2. Record a compact **3-line proof** instead of the 9-field form below:
+   - **Target:** exact symbol/branch/file to remove or merge
+   - **Reachability proof:** why no runtime/dynamic/test consumer depends on it
+   - **Verification:** smallest check/test run after the cut
+3. Apply the cut (in Change mode) or report it (in Survey mode) and run the relevant check.
+
+*(For **Broad** repo audits or public/persisted contract changes, continue with the full protocol below.)*
+
 ## Establish the contract
 
 1. Read the repository's instructions, architecture and decision records, manifests, test guidance, and generated-file conventions.

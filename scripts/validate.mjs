@@ -318,11 +318,23 @@ function extractRelativeLinks(content) {
   return links;
 }
 
+const SKILL_MD_MAX_LINES = 500;
+const SKILL_MD_WARN_LINES = 250;
+const SKILL_REPO_JUNK_NAMES = new Set([
+  "Dockerfile",
+  "docker-compose.yml",
+  "flake.nix",
+  "flake.lock",
+  "Makefile",
+  ".ai-engineering-loop",
+]);
+
 /**
- * Validate an AGIKIT repository root against all 8 structural & policy checks.
+ * Validate an AGIKIT repository root against all 9 structural & policy checks.
  */
 export function validateRepo(rootDir) {
   const errors = [];
+  const warnings = [];
   const absRoot = path.resolve(rootDir);
   const pluginsDir = path.join(absRoot, "plugins");
 
@@ -330,6 +342,7 @@ export function validateRepo(rootDir) {
     return {
       ok: false,
       errors: [`Missing plugins directory at ${pluginsDir}`],
+      warnings,
       stats: { plugins: 0, skills: 0, agentsMdTotalLines: 0 },
     };
   }
@@ -451,7 +464,27 @@ export function validateRepo(rootDir) {
           continue;
         }
 
-        const fm = parseFrontmatter(fs.readFileSync(skillMdPath, "utf8"));
+        const skillContent = fs.readFileSync(skillMdPath, "utf8");
+        const skillLineCount = skillContent.split(/\r?\n/).length;
+        if (skillLineCount > SKILL_MD_MAX_LINES) {
+          errors.push(
+            `[Rule 9] ${relPlugin}/skills/${skillDirName}/SKILL.md has ${skillLineCount} lines (max allowed: ${SKILL_MD_MAX_LINES})`
+          );
+        } else if (skillLineCount > SKILL_MD_WARN_LINES) {
+          warnings.push(
+            `[Rule 9] ${relPlugin}/skills/${skillDirName}/SKILL.md has ${skillLineCount} lines (recommended <= ${SKILL_MD_WARN_LINES})`
+          );
+        }
+
+        for (const junkName of SKILL_REPO_JUNK_NAMES) {
+          if (fs.existsSync(path.join(skillPath, junkName))) {
+            errors.push(
+              `[Rule 9] ${relPlugin}/skills/${skillDirName} contains raw repo junk "${junkName}"`
+            );
+          }
+        }
+
+        const fm = parseFrontmatter(skillContent);
         if (!fm.found) {
           errors.push(`[Rule 3] ${relPlugin}/skills/${skillDirName}/SKILL.md: ${fm.error}`);
           continue;
@@ -607,6 +640,7 @@ export function validateRepo(rootDir) {
   return {
     ok: errors.length === 0,
     errors,
+    warnings,
     stats: {
       plugins: pluginDirs.length,
       skills: totalSkills,
@@ -626,6 +660,11 @@ function main() {
   }
 
   const result = validateRepo(rootDir);
+  if (result.warnings.length > 0) {
+    for (const w of result.warnings) {
+      console.warn(`WARN ${w}`);
+    }
+  }
   if (result.ok) {
     console.log(
       `PASS validate.mjs: ${result.stats.plugins} plugins, ${result.stats.skills} skills, AGENTS.md total lines=${result.stats.agentsMdTotalLines}`

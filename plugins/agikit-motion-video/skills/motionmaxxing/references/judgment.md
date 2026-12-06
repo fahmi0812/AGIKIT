@@ -1,6 +1,6 @@
 # Judgment: what good is, and when the "slop" thing is right
 
-Craft (curves, coordinates, sizes) is in the other references and decides HOW. This file decides WHAT is worth making. It comes from ~50 designer-made films, ~30 AI-made ones, 52 ranked human films, the user's own picks and rejections (`taste/verdicts.md`) and the before/after fixes in `taste/edits.md`. In the whole study the tools were the same everywhere (push-ins, cursors, typed text, gradients, 3D). What separated films was a decision about meaning. Examples are described, not named: borrow the reasoning, never the look.
+Craft (curves, coordinates, sizes) is in the other references and decides HOW. This file decides WHAT is worth making. It comes from ~50 designer-made films, ~30 AI-made ones, and 52 ranked human films. In the whole study the tools were the same everywhere (push-ins, cursors, typed text, gradients, 3D). What separated films was a decision about meaning. Examples are described, not named: borrow the reasoning, never the look.
 
 Nothing here is a rule you pass. If you have a better reason you have a better film, but you must be able to say the reason in one sentence about THIS brand.
 

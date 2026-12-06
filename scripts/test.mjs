@@ -180,6 +180,21 @@ async function runValidatorSuite() {
     assert.ok(res.errors.some((e) => e.includes("has 8 skills (max allowed: 7)")));
   });
 
+  runCase("rejects >500-line SKILL.md and raw repo junk in skill folder (Rule 9)", (tmp) => {
+    createMinimalValidRepo(tmp);
+    const hugeBody = Array.from({ length: 505 }, (_, i) => `Line ${i + 1}`).join("\n");
+    writeFixtureFile(
+      tmp,
+      "plugins/agikit-sample/skills/sample-skill/SKILL.md",
+      `---\nname: sample-skill\ndescription: desc\n---\n\n${hugeBody}\n`
+    );
+    writeFixtureFile(tmp, "plugins/agikit-sample/skills/sample-skill/Dockerfile", "FROM node:22\n");
+    const res = validateRepo(tmp);
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes("[Rule 9]") && e.includes("max allowed: 500")));
+    assert.ok(res.errors.some((e) => e.includes("[Rule 9]") && e.includes('raw repo junk "Dockerfile"')));
+  });
+
   console.log(`PASS suite=validator (${checks.length} tests)`);
 }
 

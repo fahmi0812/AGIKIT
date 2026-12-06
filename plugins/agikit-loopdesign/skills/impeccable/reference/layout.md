@@ -81,4 +81,4 @@ Every variant declares a coarse `density` parameter and authors spacing against 
 {"id":"density","kind":"range","min":0.6,"max":1.4,"step":0.05,"default":1,"label":"Density"}
 ```
 
-Add one structural parameter only when the topology genuinely branches. Follow [live.md](live.md)'s parameter contract.
+Add one structural parameter only when the topology genuinely branches.

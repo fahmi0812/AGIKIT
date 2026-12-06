@@ -1,6 +1,6 @@
 # New visual work
 
-Use this flow for a new surface or a replacement visual identity. PRODUCT.md owns product truth. DESIGN.md owns durable visual decisions. A surface brief keeps strategy that belongs to one route or artifact. Complete [init.md](init.md) first when PRODUCT.md is missing; a missing DESIGN.md does not route back to init.
+Use this flow for a new surface or a replacement visual identity. `DESIGN.md` owns durable visual decisions, while a brief keeps strategy for one route or artifact. If product context is missing, gather or infer it from the repo before inventing a visual world.
 
 For a chosen comp’s region map, see [region-map.md](region-map.md) for the command sequence and schema.
 

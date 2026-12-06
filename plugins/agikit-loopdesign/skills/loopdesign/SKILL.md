@@ -15,6 +15,11 @@ Desain dinilai dari **hasil render nyata** (screenshot + metrik DOM/kontras/peri
 - **Maker ≠ Kritikus:** Kritikus adalah sub-agen read-only terpisah `agikit-design-critic` yang dipanggil lewat `invoke_subagent`. Ia hanya menerima paket bersih `criticInput()` (screenshot, temuan gate, perilaku, `direction`, `golden`, dan perbandingan `pairwise`), tanpa pernah membaca kode sumber Maker.
 - **Konsultasi standar web modern:** Untuk pola HTML/CSS/JS modern, aksesibilitas, atau Core Web Vitals, rujuk plugin Marketplace `modern-web-guidance-plugin` (dan `chrome-devtools-plugin` untuk inspeksi DOM interaktif bila diperlukan).
 
+## Pilih Jalur (Quick Polish vs Full Loop)
+
+- **Quick Polish** (perbaikan terfokus pada 1 komponen yang sudah ada, penyesuaian spacing, kontras warna, atau tipografi minor): langsung periksa dan sunting komponen terkait, lalu lakukan **1x verifikasi visual/render**. Tidak wajib membuat shortlist 2 kandidat library dan tidak perlu menyimpan ke `.agikit/library/`.
+- **Full Loop** (section baru, halaman landing, redesign, atau permintaan eksplisit gate kualitas): ikuti alur wajib di bawah hingga lulus gate deterministik & sub-agen kritikus.
+
 ## Alur Kerja Wajib (Per Section)
 
 1. **Brief & Shortlist Komponen Nyata:**

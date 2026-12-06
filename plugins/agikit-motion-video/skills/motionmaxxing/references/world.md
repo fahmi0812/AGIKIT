@@ -1,6 +1,6 @@
 # World: what a frame is made of
 
-A film is not a layout with animation on it; it is a place with light in it. This file is the richness half of "one focal point inside a built world". Restraint decides where emphasis goes; it does not mean an empty frame. The user said it directly: "It should have more stuff than this, but it should use the animations, the fonts, the logos" (`taste/verdicts.md`), and v2 builds beat flat silent vector "in everyone" (the 09-30 u3/u6 rounds). The opposite failure is real too: clutter, and everything lit at once. The test is one focal point, many layers.
+A film is not a layout with animation on it; it is a place with light in it. This file is the richness half of "one focal point inside a built world". Restraint decides where emphasis goes; it does not mean an empty frame, and builds that use real animations, fonts, and logos consistently beat flat silent vectors. The opposite failure is real too: clutter, and everything lit at once. The test is one focal point, many layers.
 
 ## 1. What a frame is made of
 
@@ -21,7 +21,7 @@ A frame that is "a card on a flat colour" has only one of six. A frame with all 
 
 - **Key + rim + falloff + contact shadow.** One source with a direction, a rim light that separates the silhouette, falloff into darkness (or into a lower-luminance tint on a light ground), and a contact shadow that grounds the object. Flat fills with a drop shadow and a glow on every element feel cheap.
 - **A sweep of light travelling across a surface reads as premium**; a wide flash over the whole object at once reads as a glitch. Use the sweep on the one thing the idea is about, once.
-- **Light only where it means something.** The same soft floor glow under every scene reads as a template (`taste/edits.md`). A glow belongs to an event, a source or an object with a job. A radial glow, vignette and orb around a logo on near-black is the premium pastiche (reach 4).
+- **Light only where it means something.** The same soft floor glow under every scene reads as a template. A glow belongs to an event, a source or an object with a job. A radial glow, vignette and orb around a logo on near-black is the premium pastiche (reach 4).
 - **Brand colour as light.** A rim light, a horizon glow, the colour of the one light source, a micro-detail amplified into weather (an icon's iridescence becoming the halo of the phone). A gradient works when it is the brand's own material, carries data, or behaves like one real light; it fails as a constant two-colour backdrop.
 - **On a light ground** the same logic: a soft directional key, real shadows with a falloff, a paper or print texture, a warm or cool cast that matches the key. A light ground is as premium as a dark one; choose by the brand, not by habit (six of ten no-skill AI films sat on near-black, under a third of human films did).
 - **Flat brands:** if the brand is genuinely flat (a printed, poster-like system), stay flat on purpose: hard colour, hard shadow, grain, and still a ground with an edge and an object with a cause. Say so in NOTE.md.

@@ -13,6 +13,14 @@ This workflow is informed by the project's domain model and built on a shared de
 - Read [references/codebase-design.md](references/codebase-design.md) for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
 - The domain language in `GLOSSARY.md` gives names to good seams; ADRs in `docs/adr/` record decisions this workflow should not re-litigate.
 
+## Fast-Path (Named Module or Subsystem)
+
+When the user already named a specific module, file cluster, or subsystem to deepen:
+1. Inspect the named files, callers, and tests directly in the current context (skip spawning a `research` subagent and skip generating a `$TMPDIR` HTML file).
+2. Present the deepening diagnosis concisely in chat: **Files**, **Shallow-seam problem**, **Deepened interface proposal** (before/after), and **Tests/locality gained**, then confirm next steps.
+
+*(For a **Broad Repo Scan**, follow the full process below.)*
+
 ## Process
 
 ### 1. Explore

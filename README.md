@@ -8,16 +8,19 @@ Kit 7 plugin modular (41 skill kurasi) yang dirancang **khusus untuk Google Anti
 
 ---
 
-## Prompt Install 1 — Google Antigravity (Rekomendasi)
+## Prompt Install 1 — Google Antigravity (Linux / macOS / Windows)
 
 Salin dan tempel prompt berikut ke agen **Google Antigravity** Anda:
 
 ```text
-Clone atau buka repositori AGIKIT (https://github.com/fahmi0812/AGIKIT.git), lalu pasang 7 plugin Antigravity menggunakan Node.js 22+:
+Clone atau buka repositori AGIKIT (https://github.com/fahmi0812/AGIKIT.git), lalu pasang 7 plugin Antigravity:
 
-1. Jika folder `AGIKIT` belum ada di lokal, clone repositorinya dulu lalu jalankan installer:
+1. Jika folder `AGIKIT` belum ada di lokal, clone repositorinya dulu lalu jalankan installer sesuai OS:
    git clone https://github.com/fahmi0812/AGIKIT.git && cd AGIKIT
-   node scripts/install.mjs --scope global --packs all
+   - Linux / macOS (tanpa wajib Node.js):
+     bash scripts/install.sh --scope global --packs all
+   - Windows / lintas OS (Node.js 22+):
+     node scripts/install.mjs --scope global --packs all
    (Gunakan `--scope workspace` jika hanya ingin memasang ke workspace aktif di `.agents/plugins/`).
 2. Pastikan 5 plugin resmi Antigravity Marketplace berikut aktif di Plugins Manager agar melengkapi AGIKIT:
    - `egm` (`antigravity-plugins-official/plugin/egm`)
@@ -68,14 +71,35 @@ Setiap plugin berdiri sendiri tanpa ketergantungan lintas-plugin dan memuat maks
 | Plugin | Deskripsi | Isi Skill & Komponen |
 |---|---|---|
 | `agikit-loopdesign` | Siklus review UI & Three.js berbasis render, gate deterministik, kritik red-team, dan anti-AI-slop | `loopdesign`, `loopdesign-3d`, `design-md`, `design-assets`, `impeccable`, `emil-design-eng`, `figcraft-snapshot` + sub-agen `agikit-design-critic` + skrip CDP/Gate Node.js 22+ |
-| `agikit-fullstack` | Diagram arsitektur, OWASP/pre-commit check, Gemini API, & 12-file docs pack | `archify`, `stack-diagram`, `owasp-security`, `gemini-api`, `security-precheck`, `docs-pack` + `rules/AGENTS.md` |
+| `agikit-fullstack` | Diagram arsitektur, OWASP/pre-commit check, Gemini API, & adaptive docs pack (Lite/Standard/Full) | `archify`, `stack-diagram`, `owasp-security`, `gemini-api`, `security-precheck`, `docs-pack` + `rules/AGENTS.md` |
 | `agikit-stitch` | Integrasi resmi Google Labs Stitch MCP & SDK (`DESIGN.md`, generasi UI, migrasi kode, & React AST) | `generate-design`, `manage-design-system`, `extract-design-md`, `code-to-design`, `extract-static-html`, `upload-to-stitch`, `react-components` + `mcp_config.example.json` |
 | `agikit-motion-video` | Animasi GSAP React/timeline, scrollytelling, Remotion video, & motion graphics | `gsap-react`, `gsap-timeline`, `scroll-craft`, `remotion-best-practices`, `motionmaxxing`, `video-shotcraft` |
-| `agikit-3d-blender` | Visualisasi Three.js, 3D teardown simulator, scroll-world, & alur produksi Blender | `3dviz-pro-max`, `scroll-world`, `teardown`, `blender-director`, `blender-modeler` + `skills/references/` + `mcp_config.example.json` |
+| `agikit-3d-blender` | Visualisasi Three.js, 3D teardown simulator, vendor-agnostic scroll-world, & alur produksi Blender | `3dviz-pro-max`, `scroll-world`, `teardown`, `blender-director`, `blender-modeler` + `skills/references/` + `mcp_config.example.json` |
 | `agikit-kuliah` | Penulisan ilmiah Indonesia (EYD V/KBBI), bimbingan tesis, laporan, & slide kuliah | `naskah-id`, `humanizer-indonesia`, `thesis-advisor`, `laporan-generator`, `course-slides` + `rules/AGENTS.md` |
 | `agikit-codebase` | Audit arsitektur *deep modules*, simplifikasi berbasis bukti, *blast radius*, pengunci bug struktural, & review adversarial | `improve-codebase-architecture`, `simplify-codebase`, `blast-radius`, `correct`, `interrogate` |
 
-## CLI `scripts/install.mjs` (Node.js `>= 22.0.0`)
+## Instalasi di Linux / macOS & Windows
+
+### 1. Linux / macOS (`scripts/install.sh` — Zero Dependency)
+
+Tidak perlu Node.js untuk memasang atau mencopot plugin di Linux/macOS:
+
+```bash
+# Pratinjau instalasi global tanpa menulis file
+bash scripts/install.sh --scope global --packs all --dry-run
+
+# Pasang seluruh 7 plugin ke ~/.gemini/config/plugins/
+bash scripts/install.sh --scope global --packs all
+
+# Pasang paket tertentu saja ke workspace aktif (.agents/plugins/)
+bash scripts/install.sh --scope workspace --packs loopdesign,fullstack
+
+# Hapus paket tertentu atau seluruh plugin agikit-*
+bash scripts/install.sh --scope global --uninstall --packs kuliah
+bash scripts/install.sh --scope global --uninstall
+```
+
+### 2. Windows & Lintas OS (`scripts/install.mjs` — Node.js `>= 22.0.0`)
 
 ```bash
 # Pratinjau instalasi global tanpa menulis file
@@ -92,12 +116,17 @@ node scripts/install.mjs --scope global --uninstall --packs kuliah
 node scripts/install.mjs --scope global --uninstall
 ```
 
-Opsi CLI:
+### Opsi CLI (berlaku untuk `install.sh` & `install.mjs`)
 - `--scope global|workspace` (default: `global`)
 - `--target-dir <path>` (mengesampingkan `--scope` untuk direktori tujuan kustom)
 - `--packs all|<csv>` (menerima nama pendek `loopdesign,fullstack,stitch,codebase,motion-video,3d-blender,kuliah` maupun nama penuh `agikit-*`)
 - `--dry-run` (simulasi tanpa menyentuh disk)
 - `--uninstall` (menghapus hanya direktori ber-prefix `agikit-*`)
+
+### Catatan Khusus Linux
+- **Direktori Antigravity:** plugin global berada di `~/.gemini/config/plugins/` dan konfigurasi MCP di `~/.gemini/config/mcp_config.json` (disarankan `chmod 600 ~/.gemini/config/mcp_config.json` bila menyimpan API key Stitch).
+- **Node.js 22+ (opsional untuk menjalankan skrip `loopdesign`, `validate.mjs`, & `test.mjs`):** pasang cepat via `nvm install 22` atau package manager distro Anda.
+- **Browser headless `loopdesign` (CDP):** jika Chrome/Chromium tidak terdeteksi otomatis di Linux, set variabel lingkungan `CHROME_PATH=/usr/bin/google-chrome` atau `/usr/bin/chromium`.
 
 ## Aktivasi Google Stitch MCP (Opsional untuk `agikit-stitch`)
 
